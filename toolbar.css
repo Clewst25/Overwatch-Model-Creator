@@ -1,0 +1,169 @@
+#app-toolbar {
+  position: fixed;
+  top: 0;
+  height: 36px;
+  box-sizing: border-box; 
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  background: var(--toolbar-bg);
+  border-bottom: 1px solid var(--toolbar-border);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  color: var(--toolbar-text);
+  user-select: none;
+}
+
+.tb-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tb-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--toolbar-border);
+  margin: 0 6px;
+}
+
+.tb-menu-wrap {
+  position: relative;
+}
+
+.tb-btn {
+  height: 26px;
+  padding: 0 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--toolbar-text);
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tb-btn:hover {
+  background: var(--toolbar-hover);
+  color: var(--toolbar-text);
+}
+
+.tb-btn.is-open {
+  background: var(--toolbar-open);
+  border-color: var(--menu-border);
+  color: var(--toolbar-text);
+}
+
+/* Segmented Workspace Toggle */
+.tb-segment {
+  display: inline-flex;
+  background: var(--segment-bg);
+  border: 1px solid #2b2f38;
+  border-radius: 3px;
+  padding: 2px;
+}
+
+.tb-segment button {
+  height: 22px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--segment-text);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tb-segment button.active {
+  background: var(--toolbar-open);
+  color: var(--toolbar-text);
+}
+
+/* Primary Export Action */
+.tb-btn-primary {
+  height: 26px;
+  padding: 0 10px;
+  background: #2563eb;
+  border: 1px solid #3b82f6;
+  border-radius: 3px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tb-btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.tb-btn.is-active {
+  background: #1e3a5f;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Dropdown Popover */
+.tb-dropdown {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  min-width: 190px;
+  background: var(--menu-bg);
+  border: 1px solid var(--menu-border);
+  border-radius: 4px;
+  padding: 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  display: none;
+  flex-direction: column;
+  z-index: 1001;
+}
+
+.tb-dropdown.open {
+  display: flex;
+}
+
+.tb-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  color: var(--toolbar-text);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tb-item:hover:not(:disabled) {
+  background: #2b6cb0;
+  color: #ffffff;
+}
+
+.tb-item:disabled {
+  color: #5c6370;
+  cursor: not-allowed;
+}
+
+.tb-shortcut {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: #7f8796;
+}
+
+.tb-item:hover:not(:disabled) .tb-shortcut {
+  color: #dbeafe;
+}
+
+.tb-sep {
+  height: 1px;
+  background: var(--toolbar-border);
+  margin: 4px 0;
+}
